@@ -1,161 +1,3 @@
-:root {
-  --pip-paper: #f3f0e8;
-  --pip-ivory: #fffaf0;
-  --pip-ink: #17302d;
-  --pip-muted: #52706a;
-  --pip-coral: #ed6840;
-  --pip-sage: #a8c8c1;
-  --pip-line: rgba(23, 48, 45, 0.16);
-}
-
-.pip-chat,
-.pip-chat * {
-  box-sizing: border-box;
-}
-
-.pip-chat {
-  bottom: 1.25rem;
-  font-family: var(--md-text-font-family, "Manrope", sans-serif);
-  position: fixed;
-  left: 1.25rem;
-  z-index: 110;
-}
-
-/* On desktop, anchor Pip cleanly to the bottom-left corner */
-@media screen and (min-width: 76.25rem) {
-  .pip-chat {
-    left: 1.5rem;
-    bottom: 1.5rem;
-  }
-}
-
-/* Pip Floating Mascot Trigger - Pure Transparent Stage */
-.pip-launcher {
-  align-items: center;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  box-shadow: none;
-  padding: 0;
-  position: relative;
-  transition: transform 250ms cubic-bezier(.34, 1.56, .64, 1), opacity 200ms ease;
-  width: auto;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.pip-launcher:hover {
-  background: transparent;
-  box-shadow: none;
-  transform: translateY(-1px);
-}
-
-.pip-launcher:focus-visible {
-  outline: none;
-}
-
-.pip-launcher:focus-visible .pip-speech-bubble {
-  box-shadow: 0 0 0 3px rgba(237, 104, 64, 0.4), 0 4px 14px rgba(23, 48, 45, 0.2);
-}
-
-.pip-mascot-wrapper {
-  align-items: center;
-  display: flex;
-  height: 116px;
-  justify-content: center;
-  position: relative;
-  width: 93px;
-}
-
-/* Comic Speech Bubble - Robot talking to reader */
-.pip-speech-bubble {
-  align-items: center;
-  background: var(--pip-ink);
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(23, 48, 45, 0.22), 0 1px 3px rgba(23, 48, 45, 0.12);
-  color: var(--pip-ivory);
-  display: inline-flex;
-  font-family: var(--md-text-font-family, "Manrope", sans-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  gap: 6px;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  margin-bottom: 7px;
-  padding: 6px 12px 6px 10px;
-  pointer-events: none;
-  position: relative;
-  transform-origin: center bottom;
-  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, box-shadow 250ms ease;
-  white-space: nowrap;
-}
-
-/* Speech bubble downward pointer tail targeting Pip's head */
-.pip-speech-bubble::after {
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 6px solid var(--pip-ink);
-  bottom: -5px;
-  content: "";
-  height: 0;
-  left: 50%;
-  position: absolute;
-  transform: translateX(-50%);
-  transition: border-top-color 200ms ease;
-  width: 0;
-}
-
-.pip-speech-bubble__dot {
-  background: var(--pip-coral);
-  border-radius: 50%;
-  flex-shrink: 0;
-  height: 6px;
-  width: 6px;
-}
-
-.pip-speech-bubble__text {
-  display: inline-block;
-}
-
-.pip-launcher:hover .pip-speech-bubble {
-  background: #112623;
-  box-shadow: 0 6px 18px rgba(23, 48, 45, 0.28), 0 2px 4px rgba(23, 48, 45, 0.15);
-  transform: translateY(-3px) scale(1.06);
-}
-
-.pip-launcher:hover .pip-speech-bubble::after {
-  border-top-color: #112623;
-}
-
-.pip-launcher__badge {
-  display: none;
-}
-
-.pip-launcher__dot {
-  animation: pip-pulse 2s infinite ease-in-out;
-  background: var(--pip-coral);
-  border-radius: 50%;
-  height: 6px;
-  width: 6px;
-}
-
-@keyframes pip-pulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: scale(1.35);
-    opacity: 0.65;
-  }
-}
-
 /* --- Pip Mascot Vector Rig --- */
 .pip-mascot {
   display: block;
@@ -164,7 +6,7 @@
   width: 100%;
   overflow: visible;
   filter: drop-shadow(0 4px 10px rgba(23, 48, 45, 0.1));
-  transition: transform 250ms cubic-bezier(.34, 1.56, .64, 1);
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .pip-mascot svg {
@@ -185,12 +27,12 @@
 
 .pip-mascot--full .pip-balance {
   transform: rotate(var(--pip-balance-tilt, 0deg));
-  transition: transform 1400ms cubic-bezier(.37, 0, .3, 1);
+  transition: transform 1400ms cubic-bezier(0.37, 0, 0.3, 1);
 }
 
 .pip-mascot--full .pip-head-balance {
   transform: rotate(var(--pip-head-balance, 0deg));
-  transition: transform 1600ms 100ms cubic-bezier(.37, 0, .3, 1);
+  transition: transform 1600ms 100ms cubic-bezier(0.37, 0, 0.3, 1);
 }
 
 .pip-upper-body {
@@ -199,7 +41,6 @@
 }
 
 @keyframes pip-breathe {
-
   0%,
   18%,
   100% {
@@ -208,7 +49,7 @@
 
   55%,
   65% {
-    transform: translateY(-.8px) rotate(.25deg);
+    transform: translateY(-0.8px) rotate(0.25deg);
   }
 }
 
@@ -220,7 +61,9 @@
 .pip-arm-left,
 .pip-book-closed,
 .pip-book-open {
-  transition: transform 650ms cubic-bezier(.22, .8, .25, 1), opacity 350ms ease;
+  transition:
+    transform 650ms cubic-bezier(0.22, 0.8, 0.25, 1),
+    opacity 350ms ease;
 }
 
 .pip-book-closed,
@@ -259,7 +102,7 @@
 
 .pip-book-open {
   opacity: 0;
-  transform: scaleX(.3);
+  transform: scaleX(0.3);
 }
 
 /* A short greeting, followed by a relaxed arm. Shoulder leads the wrist. */
@@ -287,7 +130,6 @@
 }
 
 @keyframes pip-wave {
-
   0%,
   100% {
     transform: rotate(0deg);
@@ -311,7 +153,6 @@
 }
 
 @keyframes pip-wrist {
-
   0%,
   100% {
     transform: rotate(0deg);
@@ -335,7 +176,6 @@
 }
 
 @keyframes pip-antenna-settle {
-
   0%,
   100% {
     transform: rotate(0deg);
@@ -363,7 +203,6 @@
 }
 
 @keyframes pip-blink {
-
   0%,
   100% {
     transform: scaleY(1);
@@ -371,7 +210,7 @@
 
   45%,
   60% {
-    transform: scaleY(.08);
+    transform: scaleY(0.08);
   }
 }
 
@@ -388,7 +227,7 @@
 
 .pip-chat:is([data-pose="reading"], [data-pose="looking-up"]) .pip-book-closed {
   opacity: 0;
-  transform: scaleX(.4);
+  transform: scaleX(0.4);
   transition-delay: 160ms;
 }
 
@@ -398,11 +237,21 @@
   transition-delay: 200ms;
 }
 
-.pip-chat:is([data-pose="opening"], [data-pose="reading"], [data-pose="looking-up"]) .pip-arm-right {
+.pip-chat:is(
+    [data-pose="opening"],
+    [data-pose="reading"],
+    [data-pose="looking-up"]
+  )
+  .pip-arm-right {
   transform: rotate(70deg);
 }
 
-.pip-chat:is([data-pose="opening"], [data-pose="reading"], [data-pose="looking-up"]) .pip-forearm {
+.pip-chat:is(
+    [data-pose="opening"],
+    [data-pose="reading"],
+    [data-pose="looking-up"]
+  )
+  .pip-forearm {
   transform: rotate(140deg);
 }
 
@@ -443,7 +292,6 @@
 }
 
 @keyframes pip-read {
-
   0%,
   100% {
     transform: translate(0, 0);
@@ -481,105 +329,11 @@
   visibility: hidden;
 }
 
-/* Chat Panel */
-.pip-panel {
-  /* Opaque defaults also cover browsers without backdrop-filter support. */
-  --pip-glass-header: var(--pip-ink);
-  --pip-glass-context: #e9e5da;
-  --pip-glass-bubble: var(--pip-ivory);
-  --pip-glass-footer: var(--pip-ivory);
-  --pip-glass-input: var(--pip-paper);
-  --pip-glass-chip: var(--pip-paper);
-  background: var(--pip-paper);
-  border: 1px solid rgba(255, 250, 240, .72);
-  border-radius: 1.35rem;
-  bottom: 0;
-  box-shadow: 0 1.2rem 4rem rgba(23, 48, 45, .26), 0 2px 8px rgba(23, 48, 45, .12), inset 0 1px 0 rgba(255, 255, 255, .65);
-  color: var(--pip-ink);
-  display: flex;
-  flex-direction: column;
-  height: min(39rem, calc(100vh - 5rem));
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-  position: absolute;
-  left: 0;
-  transform: translateY(1rem) scale(.96);
-  transform-origin: bottom left;
-  transition: opacity 180ms ease, transform 220ms cubic-bezier(.2, .8, .2, 1);
-  visibility: hidden;
-  width: min(22.5rem, calc(100vw - 2rem));
-}
-
-@supports ((backdrop-filter: blur(3px)) or (-webkit-backdrop-filter: blur(3px))) {
-  .pip-panel {
-    --pip-glass-header: rgba(23, 48, 45, .94);
-    --pip-glass-context: rgba(243, 240, 232, .48);
-    --pip-glass-bubble: rgba(255, 250, 240, .97);
-    --pip-glass-footer: rgba(255, 250, 240, .5);
-    --pip-glass-input: rgba(255, 250, 240, .98);
-    --pip-glass-chip: rgba(255, 250, 240, .94);
-    /* A light tint lets the blurred article show through the conversation area. */
-    background: linear-gradient(135deg, rgba(255, 250, 240, .28), rgba(243, 240, 232, .14));
-    -webkit-backdrop-filter: blur(3px) saturate(115%);
-    backdrop-filter: blur(3px) saturate(115%);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .pip-panel {
-    background: var(--pip-paper);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-.pip-chat.is-open .pip-panel {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-  visibility: visible;
-}
-
-.pip-panel__head {
-  align-items: center;
-  background: var(--pip-glass-header);
-  color: var(--pip-paper);
-  display: grid;
-  gap: .72rem;
-  grid-template-columns: 3.2rem 1fr auto;
-  min-height: 5.2rem;
-  padding: .72rem .85rem;
-}
-
-.pip-panel__avatar {
-  background: var(--pip-ivory);
-  border: 2px solid var(--pip-coral);
-  border-radius: 50%;
-  height: 3.2rem;
-  overflow: hidden;
-  width: 3.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.pip-panel__avatar img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  width: 100%;
-}
-
-/* Avatar Continuous Waving Animation - Always Alive */
 .pip-panel__avatar .pip-float-wrapper {
   animation: pip-avatar-breathe 2.8s ease-in-out infinite;
 }
 
 @keyframes pip-avatar-breathe {
-
   0%,
   100% {
     transform: translateY(0);
@@ -630,244 +384,10 @@
   animation: pip-forearm-wave 0.65s ease-in-out infinite alternate;
 }
 
-.pip-panel__title {
-  color: inherit;
-  font-size: .83rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 0;
-}
-
-.pip-panel__status {
-  align-items: center;
-  color: var(--pip-sage);
-  display: flex;
-  font-family: var(--md-code-font-family, monospace);
-  font-size: .5rem;
-  gap: .35rem;
-  letter-spacing: .07em;
-  margin-top: .3rem;
-  text-transform: uppercase;
-}
-
-.pip-panel__status::before {
-  background: var(--pip-coral);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(237, 104, 64, .18);
-  content: "";
-  height: .38rem;
-  width: .38rem;
-}
-
-.pip-panel__close {
-  align-items: center;
-  background: rgba(243, 240, 232, .08);
-  border: 1px solid rgba(243, 240, 232, .18);
-  border-radius: 50%;
-  color: var(--pip-paper);
-  cursor: pointer;
-  display: flex;
-  font-size: 1rem;
-  height: 2rem;
-  justify-content: center;
-  width: 2rem;
-}
-
-.pip-context {
-  align-items: center;
-  background: var(--pip-glass-context);
-  border-bottom: 1px solid var(--pip-line);
-  color: var(--pip-muted);
-  display: flex;
-  font-family: var(--md-code-font-family, monospace);
-  font-size: .5rem;
-  gap: .45rem;
-  letter-spacing: .04em;
-  line-height: 1.45;
-  padding: .58rem .9rem;
-}
-
-.pip-context svg {
-  color: var(--pip-coral);
-  flex: 0 0 auto;
-}
-
-.pip-context strong {
-  color: var(--pip-ink);
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pip-messages {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: .85rem;
-  overflow-y: auto;
-  padding: 1rem .9rem .7rem;
-  scrollbar-color: var(--pip-sage) transparent;
-}
-
-.pip-message {
-  display: flex;
-  flex-direction: column;
-  gap: .3rem;
-  max-width: 88%;
-}
-
-.pip-message--bot {
-  align-self: flex-start;
-}
-
-.pip-message--user {
-  align-items: flex-end;
-  align-self: flex-end;
-}
-
-.pip-message__label {
-  color: var(--pip-ink);
-  font-weight: 700;
-  font-family: var(--md-code-font-family, monospace);
-  font-size: .46rem;
-  letter-spacing: .08em;
-  padding-inline: .15rem;
-  text-transform: uppercase;
-}
-
-.pip-message__bubble {
-  border-radius: .9rem;
-  box-shadow: 0 3px 12px rgba(23, 48, 45, .1);
-  font-size: .72rem;
-  font-weight: 500;
-  line-height: 1.65;
-  padding: .72rem .82rem;
-}
-
-.pip-message--bot .pip-message__bubble {
-  background: var(--pip-glass-bubble);
-  border: 1px solid rgba(23, 48, 45, .24);
-  border-bottom-left-radius: .2rem;
-}
-
-.pip-message--user .pip-message__bubble {
-  background: var(--pip-ink);
-  border-bottom-right-radius: .2rem;
-  color: var(--pip-paper);
-}
-
-.pip-sources {
-  display: flex;
-  flex-direction: column;
-  gap: .28rem;
-  list-style: none;
-  margin: 0;
-  padding: 0 .15rem;
-}
-
-.pip-source__link {
-  color: #a63f23;
-  display: block;
-  font-family: var(--md-code-font-family, monospace);
-  font-size: .53rem;
-  line-height: 1.45;
-  overflow: hidden;
-  text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pip-source__link:hover {
-  color: var(--pip-coral);
-  text-decoration: underline;
-}
-
-.pip-suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .42rem;
-  padding: 0 .9rem .8rem;
-}
-
-.pip-suggestions[hidden] {
-  display: none;
-}
-
-.pip-suggestion {
-  background: var(--pip-glass-chip);
-  border: 1px solid rgba(166, 63, 35, .36);
-  border-radius: 999px;
-  color: #a63f23;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: .56rem;
-  font-weight: 700;
-  line-height: 1.3;
-  padding: .45rem .62rem;
-}
-
-.pip-suggestion:hover {
-  background: rgba(255, 233, 219, .9);
-  border-color: var(--pip-coral);
-}
-
-.pip-composer {
-  align-items: flex-end;
-  background: var(--pip-glass-footer);
-  border-top: 1px solid var(--pip-line);
-  display: grid;
-  gap: .55rem;
-  grid-template-columns: 1fr 2.45rem;
-  padding: .72rem;
-}
-
-.pip-composer textarea {
-  background: var(--pip-glass-input);
-  border: 1px solid var(--pip-line);
-  border-radius: .8rem;
-  color: var(--pip-ink);
-  font: 600 .64rem/1.5 var(--md-text-font-family, "Manrope", sans-serif);
-  max-height: 7rem;
-  min-height: 2.45rem;
-  padding: .68rem .72rem;
-  resize: none;
-  width: 100%;
-}
-
-.pip-composer textarea::placeholder {
-  color: var(--pip-muted);
-  opacity: 1;
-}
-
-.pip-composer__send {
-  align-items: center;
-  background: var(--pip-coral);
-  border: 0;
-  border-radius: .75rem;
-  color: var(--pip-ink);
-  cursor: pointer;
-  display: flex;
-  height: 2.45rem;
-  justify-content: center;
-  width: 2.45rem;
-}
-
-.pip-composer__send:hover {
-  background: #f47a55;
-  transform: translateY(-1px);
-}
-
-.pip-composer__send:disabled {
-  cursor: wait;
-  opacity: .55;
-  transform: none;
-}
-
 .pip-typing {
   align-items: center;
   display: flex;
-  gap: .22rem;
+  gap: 0.22rem;
   min-width: 3.2rem;
 }
 
@@ -880,11 +400,11 @@
 .pip-waiting-row .pip-mascot--reading {
   position: absolute;
   top: 0;
-  right: .65rem;
+  right: 0.65rem;
   height: 38.5px;
   width: 27px;
   pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgba(23, 48, 45, .12));
+  filter: drop-shadow(0 2px 3px rgba(23, 48, 45, 0.12));
 }
 
 .pip-reading-leg {
@@ -897,11 +417,12 @@
 
 .pip-reading-leg--right {
   transform-origin: 73px 110px;
-  animation-delay: -.9s;
+  animation-delay: -0.9s;
 }
 
 @keyframes pip-leg-swing {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(-16deg);
   }
 
@@ -949,82 +470,49 @@
 }
 
 @keyframes pip-page-turn {
-  0%, 15%, 100% {
+  0%,
+  15%,
+  100% {
     transform: scaleX(1);
   }
 
-  45%, 65% {
+  45%,
+  65% {
     transform: scaleX(-1);
   }
 }
 
 .pip-typing i {
   animation: pip-dot 1s ease-in-out infinite;
-  background: var(--pip-muted);
+  background: var(--text);
   border-radius: 50%;
-  height: .3rem;
-  width: .3rem;
+  height: 0.3rem;
+  width: 0.3rem;
 }
 
 .pip-typing i:nth-child(2) {
-  animation-delay: .14s;
+  animation-delay: 0.14s;
 }
 
 .pip-typing i:nth-child(3) {
-  animation-delay: .28s;
+  animation-delay: 0.28s;
 }
 
 @keyframes pip-dot {
-
   0%,
   60%,
   100% {
-    opacity: .35;
+    opacity: 0.35;
     transform: translateY(0);
   }
 
   30% {
     opacity: 1;
-    transform: translateY(-.2rem);
-  }
-}
-
-.pip-panel button:focus-visible,
-.pip-chat textarea:focus-visible {
-  outline: 2px solid var(--pip-sage);
-  outline-offset: 2px;
-}
-
-@media screen and (max-width: 37.5rem) {
-  .pip-chat {
-    bottom: .75rem;
-    left: .75rem;
-  }
-
-  .pip-launcher {
-    padding: 0;
-  }
-
-  .pip-mascot-wrapper {
-    height: 96px;
-    width: 77px;
-  }
-
-  .pip-speech-bubble {
-    font-size: 0.65rem;
-    padding: 4px 10px 5px;
-    margin-bottom: 4px;
-  }
-
-  .pip-panel {
-    border-radius: 1.1rem;
-    height: min(39rem, calc(100dvh - 1.5rem));
-    width: calc(100vw - 1.5rem);
+    transform: translateY(-0.2rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .pip-panel,
   .pip-launcher,
   .pip-composer__send,
@@ -1047,6 +535,310 @@
   }
 }
 
-html:has(.pip-chat) .md-sidebar--secondary .md-sidebar__scrollwrap {
-  padding-bottom: 180px;
+.pip-chat {
+  position: fixed;
+  right: 3%;
+  bottom: 26px;
+  z-index: 8;
+  font:
+    14px/1.55 Inter,
+    sans-serif;
+  color: var(--ink);
+}
+.pip-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  background: var(--ink);
+  color: white;
+  font-weight: 650;
+  border-radius: 10px;
+  height: 48px;
+  padding: 0 17px 0 8px;
+  box-shadow: 0 5px 20px #0c255129;
+}
+.pip-launcher:hover {
+  background: #203c8c;
+}
+.pip-mascot-wrapper {
+  width: 36px;
+  height: 45px;
+}
+.pip-panel {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  box-shadow: 0 18px 65px #13203f38;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(390px, 94vw);
+  height: min(565px, 88dvh);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
+}
+.pip-chat.is-open .pip-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.pip-panel__head {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: var(--ink);
+  color: white;
+  padding: 14px 18px;
+}
+.pip-panel__title {
+  font:
+    700 17px/1.4 Inter,
+    sans-serif;
+  margin: 0;
+}
+.pip-panel__avatar {
+  width: 41px;
+  height: 41px;
+}
+.pip-panel__status {
+  color: #c2d3ff;
+  font-size: 12px;
+}
+.pip-panel__close {
+  color: white;
+  margin-left: auto;
+  background: #ffffff15;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 24px;
+}
+.pip-context {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--wash);
+  color: var(--blue);
+  padding: 12px 18px;
+  font-weight: 550;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.pip-context strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pip-context svg {
+  flex: none;
+}
+.pip-messages {
+  padding: 18px;
+  overflow: auto;
+  flex: 1;
+  min-height: 70px;
+  overscroll-behavior: contain;
+}
+.pip-message {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.pip-message--user {
+  align-items: end;
+}
+.pip-message__label {
+  font: 600 11px var(--mono);
+  color: var(--text);
+}
+.pip-message__bubble {
+  max-width: 100%;
+  background: #eff3fa;
+  border-radius: 13px 13px 13px 3px;
+  padding: 12px 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pip-message--user .pip-message__bubble {
+  background: var(--blue);
+  color: white;
+  border-radius: 13px 13px 3px 13px;
+}
+.pip-sources {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  max-width: 100%;
+}
+.pip-sources::before {
+  display: block;
+  content: "Nguồn tham khảo";
+  font: 550 12px var(--mono);
+  color: var(--text);
+  padding-block: 7px;
+}
+.pip-source__link,
+.pip-suggestion {
+  display: block;
+  text-align: left;
+  color: var(--blue);
+  font:
+    550 13px/1.5 Inter,
+    sans-serif;
+  border-radius: 9px;
+  border: 1px solid #c7d6ff;
+  overflow-wrap: anywhere;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.pip-source + .pip-source {
+  margin-top: 7px;
+}
+.pip-source__link:hover,
+.pip-suggestion:hover {
+  background: var(--wash);
+}
+.pip-suggestions:not([hidden]) {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 0 16px 16px;
+}
+.pip-composer {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  border: 1px solid #bdcbe8;
+  margin: 0 16px 16px;
+  padding: 6px;
+  border-radius: 13px;
+}
+.pip-composer:focus-within {
+  border-color: var(--blue);
+}
+.pip-composer textarea {
+  flex: 1;
+  min-width: 0;
+  font:
+    14px/1.5 Inter,
+    sans-serif;
+  padding: 8px;
+  resize: vertical;
+  max-height: 100px;
+  border: none;
+  outline: none;
+}
+.pip-composer__send {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--blue);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.pip-composer__send:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.pip-typing i {
+  background: var(--blue);
+}
+@media (max-width: 850px) {
+  .pip-chat {
+    top: 13px;
+    bottom: auto;
+    right: calc(5% + 82px);
+    z-index: 11;
+  }
+  .pip-launcher {
+    height: 36px;
+    padding: 0 10px 0 4px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .pip-mascot-wrapper {
+    width: 24px;
+    height: 30px;
+  }
+  .pip-panel {
+    position: fixed;
+    right: 2%;
+    bottom: 0;
+    max-height: calc(100dvh - 68px);
+  }
+  body:has(.pip-chat) .bar .btn {
+    margin-left: auto;
+  }
+  body:has(#__search:checked) .pip-chat {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .pip-panel {
+    right: 0;
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+  }
+  .pip-composer textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 425px) {
+  body:has(.pip-chat) .bar .brand {
+    font-size: 15px;
+  }
+  body:has(.pip-chat) .bar .pip {
+    width: 26px;
+  }
+}
+@media (max-width: 390px) {
+  body:has(.pip-chat) .bar .pip {
+    display: none;
+  }
+  .pip-launcher {
+    padding-inline: 3px 7px;
+  }
+}
+@media (max-width: 350px) {
+  body:has(.pip-chat) .bar .brand {
+    font-size: 13px;
+  }
+}
+@media (max-height: 520px) {
+  .pip-context,
+  .pip-panel__status {
+    display: none;
+  }
+  .pip-panel__head {
+    padding: 4px 12px;
+  }
+  .pip-suggestions:not([hidden]) {
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .pip-composer {
+    margin: 4px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pip-panel {
+    transition: none;
+  }
 }
