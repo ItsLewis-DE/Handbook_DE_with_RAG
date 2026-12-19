@@ -802,16 +802,16 @@
   body:has(.pip-chat) .bar .brand {
     font-size: 15px;
   }
-  body:has(.pip-chat) .bar .pip {
-    width: 26px;
+  body:has(.pip-chat) .bar .brand-logo {
+    width: 28px;
   }
 }
-@media (max-width: 390px) {
-  body:has(.pip-chat) .bar .pip {
+@media (max-width: 365px) {
+  .pip-launcher .pip-label {
     display: none;
   }
   .pip-launcher {
-    padding-inline: 3px 7px;
+    padding-inline: 6px;
   }
 }
 @media (max-width: 350px) {

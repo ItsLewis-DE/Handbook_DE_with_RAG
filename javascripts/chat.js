@@ -423,7 +423,7 @@
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "pip-chat-panel");
     launcher.innerHTML = `
-      <span class="pip-mascot-wrapper">${robotMarkup("full")}</span> Hỏi Pip
+      <span class="pip-mascot-wrapper">${robotMarkup("full")}</span><span class="pip-label">Hỏi Pip</span>
     `;
 
     const panel = createElement("section", "pip-panel");

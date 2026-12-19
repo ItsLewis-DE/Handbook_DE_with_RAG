@@ -203,6 +203,9 @@ body:has(dialog[open]) {
   font-weight: 820;
   white-space: nowrap;
 }
+.brand-logo {
+  height: auto;
+}
 .pip {
   width: 40px;
   height: auto;
@@ -577,7 +580,7 @@ body:has(dialog[open]) {
   color: var(--ink);
   font-size: 17px;
 }
-.site-footer .pip {
+.site-footer .brand-logo {
   width: 33px;
 }
 .shelf {
@@ -831,7 +834,7 @@ dialog h2 {
     font-size: 17px;
     gap: 5px;
   }
-  .brand img {
+  .brand-logo {
     width: 32px;
   }
   .split {
