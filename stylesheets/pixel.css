@@ -10,6 +10,7 @@
   --md-accent-fg-color: var(--blue);
   --md-typeset-a-color: var(--blue);
   --site-header-offset: 88px;
+  --footer-height: 136px;
   scroll-padding-top: var(--site-header-offset);
 }
 body,
@@ -568,20 +569,166 @@ body:has(dialog[open]) {
   height: 214px;
   border-radius: 10px;
 }
+/* The top edge continues the reflections under the harbor. */
 .site-footer {
-  border-top: 1px solid var(--line);
-  color: var(--text);
+  position: relative;
+  background: linear-gradient(#17366a, #102343 42%, #0e1b34);
+  color: #fff;
   font-size: 14px;
 }
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 32px;
+  background: url(../assets/images/pixel/reflections.svg) repeat-x;
+  pointer-events: none;
+}
 .site-footer .row {
-  min-height: 105px;
+  min-height: var(--footer-height);
+  padding-block: 40px 20px;
+}
+.footer-brand {
+  --logo-size: 46px;
+  --logo-gap: 11px;
+  position: relative;
+  line-height: 1.25;
 }
 .site-footer .brand {
-  color: var(--ink);
-  font-size: 17px;
+  padding-left: calc(var(--logo-size) + var(--logo-gap));
+  margin-bottom: 4px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 .site-footer .brand-logo {
-  width: 33px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--logo-size);
+}
+.footer-brand span {
+  display: block;
+  color: #b6c7e3;
+  font-size: 13px;
+  margin-left: calc(var(--logo-size) + var(--logo-gap));
+}
+.footer-links {
+  display: flex;
+  gap: 30px;
+  color: #e2ebff;
+}
+.footer-links a {
+  min-height: 44px;
+  gap: 7px;
+}
+.footer-links svg {
+  color: #92c2ff;
+}
+.site-footer a:hover {
+  color: #ffda72;
+}
+.site-footer .footer-top {
+  position: relative;
+  height: 44px;
+  padding: 0 16px;
+  justify-content: center;
+  white-space: nowrap;
+  border: 1px solid #76a8ff61;
+  border-radius: 10px;
+  background: #20375b;
+}
+.footer-top svg {
+  color: #ffcf53;
+}
+.footer-top .pip {
+  position: absolute;
+  width: 37px;
+  bottom: calc(100% - 2px);
+  right: 10px;
+}
+.footer-top:is(:hover, :focus-visible) {
+  background: #2a4776;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-top:is(:hover, :focus-visible) .pip {
+    animation: pip-hop 480ms ease-out;
+  }
+  .site-footer:is(:hover, :focus-within)::before {
+    animation: water-glint 2.4s steps(4) alternate 2;
+  }
+}
+@keyframes pip-hop {
+  45% { transform: translateY(-7px) rotate(7deg); }
+  75% { transform: translateY(-2px) rotate(-4deg); }
+}
+@keyframes water-glint {
+  to { background-position-x: 8px; filter: brightness(1.25); }
+}
+/* Make room for the fixed chat launcher on article pages. */
+@media (min-width: 851px) {
+  body:has(.pip-chat) .site-footer .row {
+    width: auto;
+    margin-inline: max(5%, 50% - 580px) max(3% + 140px, 50% - 580px);
+  }
+}
+@media (max-width: 1040px) {
+  .footer-links {
+    gap: 16px;
+  }
+  .footer-brand {
+    --logo-size: 38px;
+    --logo-gap: 8px;
+  }
+  .site-footer .brand {
+    font-size: 17px;
+  }
+}
+@media (max-width: 900px) {
+  .site-footer .footer-top {
+    width: 44px;
+    padding: 0;
+  }
+  .footer-top span {
+    display: none;
+  }
+  .footer-top .pip {
+    right: 3px;
+    width: 36px;
+  }
+}
+@media (max-width: 700px) {
+  .site-footer .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-block: 44px 14px;
+    row-gap: 16px;
+  }
+  .footer-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-around;
+    border-top: 1px solid #ffffff26;
+    padding-top: 9px;
+    gap: 4px;
+  }
+  .footer-links a {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .footer-links a,
+  .footer-brand span {
+    font-size: 12px;
+  }
+  .footer-links svg {
+    display: none;
+  }
+  .site-footer .brand {
+    font-size: 15px;
+  }
 }
 .shelf {
   padding: 50px 0;
@@ -922,8 +1069,7 @@ dialog h2 {
     gap: 17px;
     margin-top: 20px;
   }
-  .steps:before,
-  .site-footer span {
+  .steps:before {
     display: none;
   }
   .steps > div {
@@ -974,9 +1120,6 @@ dialog h2 {
   .missing h1 {
     font-size: 28px;
   }
-  .site-footer a {
-    font-size: 12px;
-  }
 }
 
 /* The skyline stays below the controls, including at narrow widths. */
@@ -1007,7 +1150,7 @@ dialog h2 {
 .writers {
   background-repeat: no-repeat;
   background-position: center bottom;
-  min-height: calc(100svh - 181px);
+  min-height: calc(100svh - 75px - var(--footer-height));
 }
 .writers .wrap {
   max-width: 1110px;
@@ -1529,10 +1672,6 @@ dialog h2 {
 }
 #letters {
   margin-block: auto;
-}
-.site-footer a {
-  display: inline-flex;
-  align-items: center;
 }
 @media (max-width: 850px) {
   :root {
